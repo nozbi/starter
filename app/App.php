@@ -70,7 +70,7 @@ class App extends BaseApp
     #[Override]
     protected function getTranslations(): Translations
     {
-        return new Translations('open side bar', 'close side bar', 'Search...', 'logo', 'account', 'Powered by Laravel Jetstream');
+        return new Translations(__('open side bar'), __('close side bar'), __('Search...'), __('logo'), __('account'), __('Powered by Laravel Jetstream'));
     }
 
     #[Override]
@@ -93,24 +93,24 @@ class App extends BaseApp
     protected function getConfig(): Config
     {
         return new Config()
-            ->menuRoute('home', 'Home')
-            ->menuRoute('dashboard', 'Dashboard', null, false)
-            ->startMenu('auth', 'Account')
-                ->startMenuRoute('two-factor', 'Login', null, false)
-                    ->route('login', 'Authenticator', false)
+            ->menuRoute('home', __('Home'))
+            ->menuRoute('dashboard', __('Dashboard'))
+            ->startMenu('auth', __('Account'))
+                ->startMenuRoute('two-factor', __('Login'), null, false)
+                    ->route('login', __('Authenticator'), false)
                 ->endMenuRoute()
-                ->startMenuRoute('password', 'Login', null, false)
-                    ->route('request', 'Forgot password', false)
-                    ->route('reset', 'Reset password', false)
+                ->startMenuRoute('password', __('Login'), null, false)
+                    ->route('request', __('Forgot password'), false)
+                    ->route('reset', __('Reset password'), false)
                 ->endMenuRoute()
-                ->menuRoute('login', 'Login', 0, false)
-                ->menuRoute('register', 'Register', 1, false)
+                ->menuRoute('login', __('Login'), 0, false)
+                ->menuRoute('register', __('Register'), 1, false)
             ->endMenu()
-            ->startMenu('account', 'Account')
-                ->startMenuRoute('profile', 'Profile', 0)
-                    ->route('show', 'Settings', false)
+            ->startMenu('account', __('Account'))
+                ->startMenuRoute('profile', __('Profile'), 0)
+                    ->route('show', __('Settings'), false)
                 ->endMenuRoute()
-                ->menuRoute('logout-redirect', 'Logout', 1)
+                ->menuRoute('logout-redirect', __('Logout'), 1)
             ->endMenu()
         ;
     }
