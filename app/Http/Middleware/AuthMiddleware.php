@@ -17,7 +17,7 @@ class AuthMiddleware
         {
             return $next($request);
         }
-        if (!Auth::check() && $request->is(...App::getGuestRoutes()))
+        if (!Auth::check() && $request->routeIs(...App::getGuestRoutes()))
         {
             return $next($request);
         }
